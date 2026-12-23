@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Module 2 Systems Builder &middot; ecosystem services of Grand Canyon National Park</title>
-<meta name="description" content="Build the Module 2 Review mind map: list the park's native plants and animals from official sources, map all four categories of ecosystem service, link each one to a sustainability outcome, trace how a human pressure harms them, and save the whole thing as a PDF.">
+<meta name="description" content="Build the In-class Assignment 1 mind map: list the park's native plants and animals from official sources, map all four categories of ecosystem service, link each one to a sustainability outcome, trace how a human pressure harms them, and save the whole thing as a PDF.">
 <meta property="og:title" content="Module 2 Systems Builder">
 <meta property="og:description" content="Map the ecosystem services of Grand Canyon National Park, link each to a sustainability outcome, and save the assignment as a PDF. A teaching tool from SOS 110.">
 <meta property="og:type" content="website">
@@ -524,6 +524,12 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .bd-ui{font-family:'Inter',sans-serif; font-weight:700; font-size:.94em; color:var(--forest);}
 .bd-i b.pos{color:#2f7d4f; font-weight:900;} .bd-i b.neg{color:#A4373A; font-weight:900;}
 
+/* the in-class code box beside "Your name" (inclass_code.py) */
+.bd-code{width:7rem; text-transform:uppercase; letter-spacing:.04em; font-weight:700;}
+.bd-code::placeholder{text-transform:none; letter-spacing:0; font-weight:500;}
+.bd-code.ok{border-color:#2f7d4f !important; background:#eef7f0; color:#1f5e3a;}
+.bd-code.bad{border-color:#c0703a !important; background:#fdf3ec;}
+
 /* ═══ review_kit: Save / Open / Undo, the saved line, the confirm box ═══ */
 .rk-file{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-bottom:.45rem;}
 .rk-file .bd-btn{padding:.28rem .55rem; font-size:.72rem;}
@@ -572,12 +578,13 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   <div class="bd-root" data-bd>
     <div class="bd-top">
       <div class="bd-titlewrap">
-        <div class="eyebrow">SOS 110 &nbsp;·&nbsp; Module 2 Review</div>
+        <div class="eyebrow">SOS 110 &nbsp;·&nbsp; In-class Assignment 1</div>
         <h2 class="heading bd-h">Ecosystem Services of Grand Canyon National Park</h2>
       </div>
       <div class="bd-toolbar">
         <input class="bd-name" data-name type="text" maxlength="42" placeholder="Title of your work…" aria-label="Title of your work">
         <input class="bd-name bd-who" data-author type="text" maxlength="42" placeholder="Your name" aria-label="Your name">
+        <input class="bd-name bd-code" data-code type="text" maxlength="40" placeholder="In-class code" aria-label="In-class code, from the screen in class" title="The code shown on the screen in class" spellcheck="false" autocomplete="off" autocapitalize="characters">
         <div class="bd-modes" role="group" aria-label="Tool">
           <button class="bd-mode active" type="button" data-mode="move" title="Drag components around">✋ Move</button>
           <button class="bd-mode" type="button" data-mode="link" title="Drag from one component to another to connect them">➜ Connect</button>
@@ -792,7 +799,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
           <button class="bd-modal-x" type="button" data-info-close aria-label="Close">&times;</button>
         </div>
         <div class="bd-modal-body bd-i">
-          <p class="bd-i-lead">This builds the mind map the Module 2 Review asks for, in its three
+          <p class="bd-i-lead">This builds the mind map In-class Assignment 1 asks for, in its three
             labeled sections, and saves the whole thing as a PDF to hand in.</p>
 
           <div class="bd-i-rule"><span>The three tasks</span></div>
@@ -863,7 +870,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       </div>
     </div>
   </div>
-  <div class="footer">SOS 110 &middot; Building a Sustainable World &nbsp;·&nbsp; Module 2 Review</div>
+  <div class="footer">SOS 110 &middot; Building a Sustainable World &nbsp;·&nbsp; In-class Assignment 1</div>
   <script>(function(){
     var root=document.currentScript.closest('.bd-slide');
     if(!root||root.dataset.wired)return; root.dataset.wired='1';
@@ -1403,6 +1410,34 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
         t3chal=wrap.querySelector('[data-t3chal]'),  t3link=wrap.querySelector('[data-t3link]'),
         t3human=wrap.querySelector('[data-t3human]'),t3sol=wrap.querySelector('[data-t3sol]'),
         nameEl=wrap.querySelector('[data-name]'),    whoEl=wrap.querySelector('[data-author]');
+    var codeEl=wrap.querySelector('[data-code]');
+
+    function icCode(d){
+      var W=['SAGUARO','MESQUITE','OCOTILLO','CHOLLA','PALOVERDE','CREOSOTE','JAVELINA','ROADRUNNER',
+        'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','TORTOISE','BOBCAT',
+        'CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON','OWL',
+        'WREN','LIZARD','BEETLE','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE','CLOUD','THUNDER',
+        'RAIN','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN','POPPY','LUPINE','SAGE',
+        'FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
+      var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), str='sos110|attend|'+key+'|ocotillo', h=2166136261;
+      for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+      h=h>>>0; return W[h%W.length]+'-'+(10+Math.floor(h/W.length)%90); }
+    function icNorm(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+    function icCodeMatch(c,days){ var t=icNorm(c); if(!t) return null; var d=new Date();
+      for(var i=0;i<=days;i++){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i); if(icNorm(icCode(x))===t) return x; }
+      return null; }
+    function icDayLabel(d){ return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
+    function icMatch(){ var c=codeEl? String(codeEl.value||'').trim() : ''; return c? icCodeMatch(c,21) : null; }
+    /* colours the box and returns the checklist detail; called from analyse() */
+    function icPaint(){ if(!codeEl) return ''; var c=String(codeEl.value||'').trim(), m=icMatch();
+      codeEl.classList.toggle('ok',!!m); codeEl.classList.toggle('bad',!!c && !m);
+      codeEl.title= !c? 'The code shown on the screen in class' : m? 'Matches the code for '+icDayLabel(m) : 'Not recognized: check the code on the screen';
+      return !c? ' (enter the code from the screen)' : m? '' : ' (code not recognized)'; }
+    /* the PDF line: the canonical spelling and its day when it matches */
+    function icPrint(){ var c=codeEl? String(codeEl.value||'').trim() : '', m=icMatch();
+      return !c? ' &middot; <span style="color:#a4373a">no in-class code</span>' : m?
+        ' &middot; In-class code <strong>'+icCode(m)+'</strong> ('+icDayLabel(m)+')' :
+        ' &middot; In-class code &ldquo;'+pesc(c)+'&rdquo; <span style="color:#a4373a">(not recognized)</span>'; }
     function fv(e){ return e ? (e.value||'').trim() : ''; }
     var t2ex={}, t2rel={};
     SERVICE.forEach(function(c){
@@ -1509,7 +1544,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
         {ok:!!linkedService(),   t:'The service it harms is identified'},
         {ok:!!fv(t3human),       t:'The human factor is explained'},
         {ok:!!fv(t3sol),         t:'A solution is proposed'},
-        {ok:!!(fv(nameEl)&&fv(whoEl)), t:'Title and your name entered'}
+        {ok:!!(fv(nameEl)&&fv(whoEl)&&icMatch()), t:'Title, your name and the in-class code'+icPaint()}
       ];
       var refN=fv(refsEl).split(/\n+/).filter(function(t){ return t.trim(); }).length;
       var t4=[{ok:refN>0, t:'References listed ('+refN+'), in ✎ Task 1'}];
@@ -1560,7 +1595,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
               rows2:rows2};
     }
 
-    [refsEl,t3chal,t3human,t3sol,nameEl,whoEl].forEach(function(e){
+    [refsEl,t3chal,t3human,t3sol,nameEl,whoEl,codeEl].forEach(function(e){
       if(e) e.addEventListener('input',analyse); });
     SERVICE.forEach(function(c){
       [t2ex[c],t2rel[c]].forEach(function(e){ if(e) e.addEventListener('input',analyse); }); });
@@ -1888,9 +1923,9 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
         '<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">'+
         '<style>'+PRINT_CSS+'</style></head><body>'+
         '<header class="pc-head">'+
-          '<div class="pc-kicker">SOS 110 &middot; Module 2 Review &middot; Grand Canyon National Park</div>'+
+          '<div class="pc-kicker">SOS 110 &middot; In-class Assignment 1 &middot; Grand Canyon National Park</div>'+
           '<h1>'+pesc(title)+'</h1>'+
-          '<div class="pc-meta">'+(who?'<strong>'+pesc(who)+'</strong> &middot; ':'')+when+'</div>'+
+          '<div class="pc-meta">'+(who?'<strong>'+pesc(who)+'</strong> &middot; ':'')+when+icPrint()+'</div>'+
         '</header>'+
         table+
         '<section class="pc-t2d"><h2>Task 2 &middot; Diagram</h2>'+
@@ -1903,7 +1938,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
           '</figcaption></figure></section>'+
         impact+
         refs+
-        '<footer class="pc-foot">Built in the Module 2 Systems Builder. SOS 110, Module 2 Review. '+
+        '<footer class="pc-foot">Built in the Module 2 Systems Builder. SOS 110, In-class Assignment 1. '+
           'Every student submits their own copy on Canvas.</footer>'+
         '</body></html>';
 
