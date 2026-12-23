@@ -6,7 +6,7 @@ services of Grand Canyon National Park** and export the result as a PDF.
 **Live:** https://ryanpcornell.github.io/sos110-module-2-set-builder/
 
 This is the same tool that appears as slide 4 of the
-[Module 2 Review deck](https://ryanpcornell.github.io/sos110-module-2-review/),
+[Module 2 Review deck](https://ryanpcornell.github.io/sos110-in-class-assignment-1/),
 published on its own so students can bookmark just the tool.
 
 ## What it does, task by task
